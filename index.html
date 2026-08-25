@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop de Crioulos</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+   header {
+background-color: rgb(174, 207, 255);
+text-align: center;
+max-width: 800px;
+margin: 0 auto;
+}
+main {
+background-color: #d8f5e5;
+color: #154375;
+text-align: center;
+max-width: 800px;
+margin: 0 auto;
+}
+  </style>
+</head>
+<body>
+   <header>
+<h1>Conecta Crioulo</h1>
+<p>Um encontro dedicado ao conhecimento, à tradição e à valorização do cavalo crioulo.<p>
+   </header>
+   <main>
+        <h2>Cavalos Crioulos</h2>
+<p> O workshop reúne criadores, profissionais e apaixonados pela raça para compartilhar experiências, técnicas de manejo e informações sobre suas principais características.</p>
+
+
+<p>O cavalo crioulo é uma raça reconhecida por sua resistência, inteligência e versatilidade. Símbolo da tradição campeira, destaca-se pela capacidade de adaptação, força e desempenho em diversas atividades, conquistando admiradores e criadores em todo o Brasil e na América do Sul.</p>
+
+   </main>
+
+   <img src="https://comprerural.com/wp-content/uploads/2016/09/JLS-Hermoso-crioulo.jpg" alt="">
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botões de Feedback</title>
+</head>
+<body>
+
+  <div class="feedback-container">
+    <button id="like-btn" class="btn" onclick="toggleLike()">
+      <span class="icon">👍</span>
+      <span id="like-count">0</span>
+    </button>
+
+    <button id="dislike-btn" class="btn" onclick="toggleDislike()">
+      <span class="icon">👎</span>
+      <span id="dislike-count">0</span>
+    </button>
+  </div>
+
+  <script>
+    // Variáveis para armazenar a contagem
+    let likes = 0;
+    let dislikes = 0;
+
+    // Estados para saber se o usuário já clicou
+    let hasLiked = false;
+    let hasDisliked = false;
+
+    // Elementos do DOM
+    const likeBtn = document.getElementById('like-btn');
+    const dislikeBtn = document.getElementById('dislike-btn');
+    const likeCountEl = document.getElementById('like-count');
+    const dislikeCountEl = document.getElementById('dislike-count');
+
+    function toggleLike() {
+      if (hasLiked) {
+        // Se já deu like, remove o like
+        likes--;
+        hasLiked = false;
+        likeBtn.classList.remove('active-like');
+      } else {
+        // Adiciona o like
+        likes++;
+        hasLiked = true;
+        likeBtn.classList.add('active-like');
+
+        // Se o dislike estava ativo, remove ele
+        if (hasDisliked) {
+          dislikes--;
+          hasDisliked = false;
+          dislikeBtn.classList.remove('active-dislike');
+        }
+      }
+
+      // Atualiza a tela
+      updateDisplay();
+    }
+
+    function toggleDislike() {
+      if (hasDisliked) {
+        // Se já deu dislike, remove o dislike
+        dislikes--;
+        hasDisliked = false;
+        dislikeBtn.classList.remove('active-dislike');
+      } else {
+        // Adiciona o dislike
+        dislikes++;
+        hasDisliked = true;
+        dislikeBtn.classList.add('active-dislike');
+
+        // Se o like estava ativo, remove ele
+        if (hasLiked) {
+          likes--;
+          hasLiked = false;
+          likeBtn.classList.remove('active-like');
+        }
+      }
+
+      // Atualiza a tela
+      updateDisplay();
+    }
+
+    // Função auxiliar para atualizar o texto do HTML
+    function updateDisplay() {
+      likeCountEl.textContent = likes;
+      dislikeCountEl.textContent = dislikes;
+    }
+  </script>
+
+</body>
+</html>
